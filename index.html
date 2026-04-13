@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un regalo para ti 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #000000, #1a0000);
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  background: rgba(0,0,0,0.85);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(255,0,0,0.6);
+  width: 90%;
+  max-width: 360px;
+  color: white;
+}
+
+input {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  width: 80%;
+  text-align: center;
+  margin-top: 10px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(45deg,#ff0033,#ff4d6d);
+  color: white;
+  cursor: pointer;
+}
+
+#carta, #final {
+  display: none;
+}
+
+.sobre {
+  width: 200px;
+  height: 120px;
+  background: #ff4d6d;
+  position: relative;
+  margin: 20px auto;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.tapa {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff0033;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  transform-origin: top;
+  transition: transform 1s;
+}
+
+.carta-dentro {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  background: white;
+  color: black;
+  top: 5%;
+  left: 5%;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(20px);
+  opacity: 0;
+  transition: 1s;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.abierto .tapa {
+  transform: rotateX(180deg);
+}
+
+.abierto .carta-dentro {
+  transform: translateY(-10px);
+  opacity: 1;
+}
+
+.regalo {
+  width: 100px;
+  height: 100px;
+  background: red;
+  margin: 20px auto;
+  border-radius: 10px;
+  cursor: pointer;
+  animation: latido 1.5s infinite;
+}
+
+.regalo::after {
+  content: "🎁";
+  font-size: 40px;
+  position: relative;
+  top: 20px;
+}
+
+.corazon {
+  position: absolute;
+  color: red;
+  animation: flotar 4s linear infinite;
+}
+
+@keyframes flotar {
+  from {transform: translateY(100vh);}
+  to {transform: translateY(-10vh);}
+}
+
+@keyframes latido {
+  0%,100% {transform: scale(1);}
+  50% {transform: scale(1.1);}
+}
+
+#mensajeFinal {
+  animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity:0; transform: scale(0.8);}
+  to {opacity:1; transform: scale(1);}
+}
+
+#textoAnimado {
+  min-height: 200px;
+  white-space: pre-line;
+}
+
+#teQuiero {
+  margin-top: 20px;
+  font-size: 24px;
+  opacity: 0;
+  animation: aparecer 1.5s ease forwards, latidoCorazon 1s infinite;
+  animation-delay: 6s, 7.5s;
+  text-shadow: 0 0 10px red, 0 0 20px pink, 0 0 30px red;
+}
+
+@keyframes aparecer {
+  from {opacity: 0; transform: scale(0.5);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+@keyframes latidoCorazon {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.15); }
+  40% { transform: scale(1); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<audio loop id="musica">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="container">
+
+<div id="login">
+  <h2>🔒 Tengo algo para ti 💖</h2>
+  <input type="password" id="pass">
+  <br>
+  <button onclick="verificar()">Abrir</button>
+  <br>
+  <button onclick="activarMusica()">🎵 Activar música</button>
+</div>
+
+<div id="carta">
+  <h3>💌 Tienes una carta</h3>
+
+  <div class="sobre" onclick="abrirCarta(this)">
+    <div class="tapa"></div>
+    <div class="carta-dentro">
+      💖 Antes de ver tu regalo...<br>
+      quiero que sepas que eres lo mejor que me ha pasado 💕
+    </div>
+  </div>
+
+  <div id="regaloOculto" style="display:none;">
+    <div class="regalo" onclick="abrirRegalo()"></div>
+  </div>
+</div>
+
+<div id="final">
+
+  <h3>💖 Para ti</h3>
+
+  <div id="pregunta1">
+    <h4>¿Me quieres? 😳</h4>
+    <button onclick="respuesta1()">Sí 💖</button>
+    <button id="noBtn" onmouseover="mover()">No 😢</button>
+  </div>
+
+  <div id="pregunta2" style="display:none;">
+    <h4>¿Qué día nos conocimos? 📅</h4>
+    <input id="fecha">
+    <br>
+    <button onclick="verificarFecha()">Responder</button>
+  </div>
+
+  <div id="pregunta3" style="display:none;">
+    <h4>¿Por qué medio nos conocimos? 📱</h4>
+    <input id="medio">
+    <br>
+    <button onclick="verificarMedio()">Responder</button>
+  </div>
+
+  <div id="mensajeFinal" style="display:none;">
+    <h3>💘 Para ti, Luz Esmeralda...</h3>
+    <p id="textoAnimado"></p>
+    <h2 id="teQuiero">Te quiero muchísimo, Luz Esmeralda 💖</h2>
+  </div>
+
+</div>
+
+</div>
+
+<script>
+function verificar() {
+  if (document.getElementById("pass").value === "1234") {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("carta").style.display = "block";
+  } else {
+    alert("Contraseña incorrecta... intenta otra vez 😜");
+  }
+}
+
+function activarMusica(){
+  document.getElementById("musica").play().catch(()=>{});
+}
+
+function abrirCarta(el) {
+  el.classList.add("abierto");
+  setTimeout(() => {
+    document.getElementById("regaloOculto").style.display = "block";
+  }, 1000);
+}
+
+function abrirRegalo() {
+  document.getElementById("carta").style.display = "none";
+  document.getElementById("final").style.display = "block";
+}
+
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "corazon";
+  h.innerHTML = "💖";
+  h.style.left = Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),4000);
+},300);
+
+function respuesta1() {
+  document.getElementById("pregunta1").style.display="none";
+  document.getElementById("pregunta2").style.display="block";
+}
+
+function mover() {
+  let btn = document.getElementById("noBtn");
+  btn.style.position="fixed";
+  btn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  btn.style.top = Math.random() * (window.innerHeight - 80) + "px";
+}
+
+function verificarFecha() {
+  let fecha = document.getElementById("fecha").value.replace(/[-.]/g,"/");
+  if (fecha === "24/01/2026" || fecha === "24/1/2026") {
+    document.getElementById("pregunta2").style.display="none";
+    document.getElementById("pregunta3").style.display="block";
+  } else {
+    alert("Hmm… intenta otra vez 😜");
+  }
+}
+
+function escribirTexto(texto, elemento, velocidad = 35) {
+  let i = 0;
+  elemento.innerHTML = "";
+  function escribir() {
+    if (i < texto.length) {
+      elemento.innerHTML += texto.charAt(i);
+      i++;
+      setTimeout(escribir, velocidad);
+    }
+  }
+  escribir();
+}
+
+function verificarMedio() {
+  let medio = document.getElementById("medio").value.toLowerCase().trim();
+
+  if (medio === "facebook" || medio === "fb" || medio === "face") {
+    document.getElementById("pregunta3").style.display="none";
+    document.getElementById("mensajeFinal").style.display="block";
+
+    const texto = `No sé exactamente en qué momento dejaste de ser solo alguien especial…
+y te convertiste en alguien indispensable en mi vida 💖
+
+Desde que llegaste, todo tiene más sentido,
+los días son más bonitos y mi corazón se siente diferente ❤️
+
+Gracias por quererme, por estar conmigo,
+por tu forma de ser, por tu risa, por cada momento juntos 🥰
+
+A veces no sé cómo explicarlo,
+pero contigo todo se siente bien…
+como si estuviera exactamente donde quiero estar 💕
+
+Y también gracias a tu familia por aceptarme,
+de verdad significa mucho para mí 💖
+
+Y aunque a veces te enojes de la nada 😏,
+aún así te quiero… y hasta más que antes 💘
+
+Porque incluso en esos momentos,
+sigues siendo tú… y eso es lo que más me gusta ❤️
+
+No sé qué nos depare el tiempo,
+pero sí sé que lo que siento por ti es real…
+y cada día crece un poco más 💖`;
+
+    escribirTexto(texto, document.getElementById("textoAnimado"));
+  } else {
+    alert("Casi… piensa bien 😏");
+  }
+}
+</script>
+
+</body>
+</html>
